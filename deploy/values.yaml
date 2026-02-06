@@ -1,0 +1,4 @@
+image:
+  repository: registry.sg-vul-app.example/recommendations-service
+  tag: "1.12.0"
+replicaCount: 2

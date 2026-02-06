@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1
+# Service: recommendations-service
+# Owner: team-growth
+ARG BUILD_DATE
+# Image: registry.sg-vul-app.example/recommendations-service
+FROM mcr.microsoft.com/openjdk/jdk:17-ubuntu
+LABEL org.opencontainers.image.title="recommendations-service"
+ENV JAVA_OPTS="-Xms256m -Xmx512m"
+WORKDIR /opt/app
+COPY target/recommendations-service.jar /opt/app/recommendations-service.jar
+RUN useradd --system app && chown -R app /opt/app
+USER app
+EXPOSE 8080
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /opt/app/recommendations-service.jar"]
