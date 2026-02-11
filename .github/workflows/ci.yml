@@ -1,0 +1,17 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  dockerfile-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Dockerfiles have a FROM line
+        run: |
+          set -e
+          for f in $(git ls-files '*Dockerfile*'); do
+            grep -q '^FROM ' "$f" || { echo "missing FROM in $f"; exit 1; }
+          done
+          echo "Dockerfiles OK"
