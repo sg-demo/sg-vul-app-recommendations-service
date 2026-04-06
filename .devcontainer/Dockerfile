@@ -1,7 +1,7 @@
 # Service: recommendations-service
 # Owner: team-growth
 # Base image updates are tracked in the platform changelog
-FROM eclipse-temurin:21.0.2_13-jdk-jammy
+FROM eclipse-temurin:21.0.5_11-jdk-jammy
 LABEL org.opencontainers.image.title="recommendations-service-dev"
 ENV JAVA_TOOL_OPTIONS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
 ENV SPRING_PROFILES_ACTIVE=local
