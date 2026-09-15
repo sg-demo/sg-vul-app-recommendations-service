@@ -7,7 +7,7 @@ FROM amazoncorretto:21 AS build
 WORKDIR /src
 COPY . .
 RUN ./mvnw -B -q -DskipTests package
-FROM amazoncorretto:21.0.4-alpine3.20
+FROM amazoncorretto:21-alpine
 WORKDIR /opt/app
 COPY --from=build /src/target/recommendations-service.jar /opt/app/recommendations-service.jar
 USER 10001
