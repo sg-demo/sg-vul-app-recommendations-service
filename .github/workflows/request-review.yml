@@ -1,9 +1,8 @@
 name: request-review
 # Requests a review from elly-zietz on every new pull request.
-# pull_request_target runs with the base repo's token, so it also works for PRs
-# from forks; it never checks out or runs code from the PR.
+# Runs for PRs from branches in this repo (fork PRs get a read-only token).
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, ready_for_review]
 permissions:
   pull-requests: write
